@@ -1,5 +1,7 @@
 # MLOps Deep Agent
 
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-in_use-009688?logo=fastapi&logoColor=white) ![uvicorn](https://img.shields.io/badge/uvicorn-in_use-499848) ![langchain-openai](https://img.shields.io/badge/langchain--openai-in_use-1C3C3C?logo=langchain&logoColor=white) ![deepagents](https://img.shields.io/badge/deepagents-in_use-1C3C3C) ![pandas](https://img.shields.io/badge/pandas-in_use-150458?logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-in_use-013243?logo=numpy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-in_use-F7931E?logo=scikitlearn&logoColor=white) ![MLflow](https://img.shields.io/badge/MLflow-in_use-0194E2?logo=mlflow&logoColor=white) ![requests](https://img.shields.io/badge/requests-in_use-2CA5E0) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-in_use-CC2927)
+
 Deep agent (lib [`deepagents`](https://github.com/langchain-ai/deepagents) da LangChain) que gerencia e automatiza **todo o ciclo de vida de uma solução de ML** por meio de tools:
 
 | Etapa | Tools | Tecnologia |
@@ -92,3 +94,14 @@ requirements.txt
   (`MLFLOW_TRACKING_URI`) e o deploy local por um container (o `serving/app.py`
   já é o entrypoint pronto para um Dockerfile com uvicorn).
 - Requer `deepagents>=0.4` (specs de subagente com `system_prompt`).
+
+## Architecture overview
+
+```mermaid
+flowchart LR
+    repo["mlops-deepagent"]
+    repo --> d0["mlops_agent/"]
+    repo --> d1["mlruns/"]
+    repo --> d2["pipeline_artifacts/"]
+    repo --> d3["serving/"]
+```
